@@ -1,3 +1,13 @@
+// A FILE-LEVEL SUPPRESSION BECAUSE NOTHING NARROWER WORKS: on ktlint 1.8.0 a `@Suppress` on the
+// function or the call does not silence compose-rules (sborka's docs/conventions.md has the table).
+// The finding is KvadrantAppBarButton's `.clickable(...).border(..., CircleShape)`, and that order is
+// the design: the theme's indication tilts everything inside `clickable`, so the ring sits inside it
+// and leans with the glyph. A border does not clip, so the hit area is the 48 px square either way.
+@file:Suppress(
+    "ktlint:compose:modifier-clickable-order",
+    "the ring is inside clickable on purpose, so the tilt indication leans it with the glyph",
+)
+
 package io.github.youndie.kvadrant.components
 
 import androidx.compose.foundation.LocalIndication
