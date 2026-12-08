@@ -1,13 +1,3 @@
-// A FILE-LEVEL SUPPRESSION BECAUSE NOTHING NARROWER WORKS: on ktlint 1.8.0 a `@Suppress` on the
-// function or the call does not silence compose-rules (sborka's docs/conventions.md has the table).
-// The finding is KvadrantAppBarButton's `.clickable(...).border(..., CircleShape)`, and that order is
-// the design: the theme's indication tilts everything inside `clickable`, so the ring sits inside it
-// and leans with the glyph. A border does not clip, so the hit area is the 48 px square either way.
-@file:Suppress(
-    "ktlint:compose:modifier-clickable-order",
-    "the ring is inside clickable on purpose, so the tilt indication leans it with the glyph",
-)
-
 package io.github.youndie.kvadrant.components
 
 import androidx.compose.foundation.LocalIndication
@@ -150,10 +140,16 @@ public fun KvadrantAppBarButton(
                 indication = LocalIndication.current,
                 enabled = enabled,
                 onClick = onClick,
-            ).border(metrics.appBarRing, tint, CircleShape),
+            ),
         contentAlignment = Alignment.Center,
-        content = content,
-    )
+    ) {
+        content()
+        // The ring is a child drawn over the glyph rather than a `border` after `clickable` in the
+        // chain above: either way it sits inside the theme's indication, so it tilts with the glyph,
+        // and a border does not clip, so the hit area is the 48 px square regardless. As a child it
+        // also keeps compose:modifier-clickable-order from reading the chain as a shaped click area.
+        Box(Modifier.matchParentSize().border(metrics.appBarRing, tint, CircleShape))
+    }
 }
 
 /**
