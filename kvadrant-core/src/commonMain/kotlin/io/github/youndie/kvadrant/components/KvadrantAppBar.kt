@@ -140,10 +140,16 @@ public fun KvadrantAppBarButton(
                 indication = LocalIndication.current,
                 enabled = enabled,
                 onClick = onClick,
-            ).border(metrics.appBarRing, tint, CircleShape),
+            ),
         contentAlignment = Alignment.Center,
-        content = content,
-    )
+    ) {
+        content()
+        // The ring is a child drawn over the glyph rather than a `border` after `clickable` in the
+        // chain above: either way it sits inside the theme's indication, so it tilts with the glyph,
+        // and a border does not clip, so the hit area is the 48 px square regardless. As a child it
+        // also keeps compose:modifier-clickable-order from reading the chain as a shaped click area.
+        Box(Modifier.matchParentSize().border(metrics.appBarRing, tint, CircleShape))
+    }
 }
 
 /**

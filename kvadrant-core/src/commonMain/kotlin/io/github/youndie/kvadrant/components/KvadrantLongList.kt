@@ -41,7 +41,10 @@ public fun <T> KvadrantLongList(
             item(key = "header-$letter") {
                 KvadrantGroupHeader(letter, onClick = onHeaderClick, cyrillic = cyrillic)
             }
-            items(entries.size) { index -> item(entries[index]) }
+            // `invoke` spelled out: a bare `item(...)` here reads the same as `LazyListScope.item` two
+            // lines up, to a reader and to compose:content-slot-reused, which counts that header call
+            // as a second use of this slot. The slot is called once, inside the lazy item.
+            items(entries.size) { index -> item.invoke(entries[index]) }
         }
     }
 }

@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.text.font.FontFamily
@@ -49,10 +50,14 @@ public fun KvadrantToast(
         label = "toast",
     )
 
+    // The timer is keyed on `visible` alone, so a caller passing a new `onDismiss` while the toast is
+    // up must not restart the ten seconds — but the call at the end has to reach that new lambda,
+    // not the one captured when the toast appeared.
+    val currentOnDismiss by rememberUpdatedState(onDismiss)
     LaunchedEffect(visible) {
         if (visible) {
             delay(TIMEOUT_MILLIS)
-            onDismiss()
+            currentOnDismiss()
         }
     }
 
