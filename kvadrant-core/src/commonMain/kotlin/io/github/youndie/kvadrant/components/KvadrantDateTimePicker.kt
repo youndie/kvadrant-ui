@@ -2,6 +2,7 @@ package io.github.youndie.kvadrant.components
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.intl.Locale
 
@@ -120,7 +121,7 @@ public fun KvadrantDatePicker(
     onValueChange: (KvadrantDate) -> Unit,
     modifier: Modifier = Modifier,
     visible: Boolean = true,
-    order: KvadrantDateOrder = KvadrantDateOrder.forLocale(Locale.current),
+    order: KvadrantDateOrder = KvadrantDateOrder.forLocale(LocalLocale.current),
     years: IntRange = value.year - YEAR_REACH..value.year + YEAR_REACH,
     monthNames: List<String>? = null,
     dayLabel: String? = null,
