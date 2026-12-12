@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.ReadOnlyComposable
@@ -322,6 +323,7 @@ public fun KvadrantTextBox(
     val metrics = KvadrantTheme.metrics
     var focused by remember { mutableStateOf(false) }
     val active = focused && enabled
+    val text = rememberControlledText(value, onValueChange)
 
     // The Disabled storyboard swaps the whole border for one that is transparent with a disabled
     // outline, so it wins over focus rather than blending with it.
@@ -357,8 +359,8 @@ public fun KvadrantTextBox(
             )
         }
         BasicTextField(
-            value = value,
-            onValueChange = onValueChange,
+            state = text.state,
+            inputTransformation = text.input,
             modifier = Modifier.fillMaxWidth().onFocusChanged { focused = it.isFocused },
             enabled = enabled,
             // `PhoneFontSizeMediumLarge`, 25.333 px: `Style TargetType="controls:PhoneTextBox"`
@@ -367,7 +369,7 @@ public fun KvadrantTextBox(
             // amount of looking at our own output would have suggested.
             textStyle = KvadrantTheme.typography.mediumLarge.copy(color = ink),
             cursorBrush = SolidColor(ink),
-            singleLine = true,
+            lineLimits = TextFieldLineLimits.SingleLine,
         )
         if (actionIcon != null) {
             // Bottom right and inside the border, as `ActionIconBorder` is: an 84 × 72 px target

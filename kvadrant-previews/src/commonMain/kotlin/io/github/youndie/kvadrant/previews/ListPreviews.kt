@@ -206,7 +206,7 @@ private fun DatePickerPreview() {
         KvadrantDatePicker(
             value = date,
             onValueChange = { date = it },
-            // **Pinned, and the first recording is why.** The default reads `Locale.current`, so
+            // **Pinned, and the first recording is why.** The default reads `LocalLocale.current`, so
             // the golden came back month-day-year — a picture of the machine that recorded it,
             // which is the same class of defect as a golden recording its rasteriser (B-35). What
             // the order does with a locale is `DateTimePickerTest`'s claim; a preview's job is to
