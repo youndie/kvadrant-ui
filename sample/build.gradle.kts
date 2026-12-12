@@ -51,8 +51,15 @@ kotlin {
         namespace = "io.github.youndie.kvadrant.sample"
         compileSdk {
             version =
-                release(libs.versions.android.compileSdk.get().toInt()) {
-                    minorApiLevel = libs.versions.android.compileSdkMinor.get().toInt()
+                release(
+                    libs.versions.android.compileSdk
+                        .get()
+                        .toInt(),
+                ) {
+                    minorApiLevel =
+                        libs.versions.android.compileSdkMinor
+                            .get()
+                            .toInt()
                 }
         }
         minSdk =
