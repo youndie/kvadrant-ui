@@ -1,37 +1,3 @@
-public final class io/github/youndie/kvadrant/components/ComposableSingletons$KvadrantAppBarKt {
-	public static final field INSTANCE Lio/github/youndie/kvadrant/components/ComposableSingletons$KvadrantAppBarKt;
-	public fun <init> ()V
-	public final fun getLambda$-398966531$io_github_youndie_kvadrant_core ()Lkotlin/jvm/functions/Function3;
-	public final fun getLambda$-497675858$io_github_youndie_kvadrant_core ()Lkotlin/jvm/functions/Function2;
-}
-
-public final class io/github/youndie/kvadrant/components/ComposableSingletons$KvadrantMessageBoxKt {
-	public static final field INSTANCE Lio/github/youndie/kvadrant/components/ComposableSingletons$KvadrantMessageBoxKt;
-	public fun <init> ()V
-	public final fun getLambda$-2062817780$io_github_youndie_kvadrant_core ()Lkotlin/jvm/functions/Function2;
-}
-
-public final class io/github/youndie/kvadrant/components/ComposableSingletons$KvadrantPageKt {
-	public static final field INSTANCE Lio/github/youndie/kvadrant/components/ComposableSingletons$KvadrantPageKt;
-	public fun <init> ()V
-	public final fun getLambda$739185275$io_github_youndie_kvadrant_core ()Lkotlin/jvm/functions/Function3;
-}
-
-public final class io/github/youndie/kvadrant/components/ComposableSingletons$KvadrantPanoramaKt {
-	public static final field INSTANCE Lio/github/youndie/kvadrant/components/ComposableSingletons$KvadrantPanoramaKt;
-	public fun <init> ()V
-	public final fun getLambda$959669487$io_github_youndie_kvadrant_core ()Lkotlin/jvm/functions/Function3;
-}
-
-public final class io/github/youndie/kvadrant/components/ComposableSingletons$KvadrantTileKt {
-	public static final field INSTANCE Lio/github/youndie/kvadrant/components/ComposableSingletons$KvadrantTileKt;
-	public fun <init> ()V
-	public final fun getLambda$-1098392044$io_github_youndie_kvadrant_core ()Lkotlin/jvm/functions/Function2;
-	public final fun getLambda$-1630951281$io_github_youndie_kvadrant_core ()Lkotlin/jvm/functions/Function3;
-	public final fun getLambda$1955317340$io_github_youndie_kvadrant_core ()Lkotlin/jvm/functions/Function3;
-	public final fun getLambda$570316050$io_github_youndie_kvadrant_core ()Lkotlin/jvm/functions/Function3;
-}
-
 public final class io/github/youndie/kvadrant/components/ControlsKt {
 	public static final field KVADRANT_PASSWORD_MASK C
 	public static final fun KvadrantButton (Ljava/lang/String;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;ZLandroidx/compose/foundation/layout/PaddingValues;Landroidx/compose/foundation/interaction/MutableInteractionSource;Landroidx/compose/ui/text/font/FontFamily;Landroidx/compose/runtime/Composer;II)V

@@ -39,6 +39,8 @@ ktlintPlugin = "14.2.0"
 # 24 is where `FontVariation` stops needing a fallback, and Metro's own hardware is far below
 # anything current anyway.
 android-compileSdk = "37"
+# Compose 1.13.0's androidx artefacts (animation, foundation-layout) ask for 37.1 in their aar-metadata.
+android-compileSdkMinor = "1"
 android-minSdk = "24"
 # **1.13.0 rather than 1.11.0, and the reason is a crash rather than a preference.**
 # `NavigationBackHandler` — the replacement for the deprecated `BackHandler` — reads a dispatcher out
