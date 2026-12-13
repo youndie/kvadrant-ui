@@ -1,17 +1,8 @@
 pluginManagement {
     repositories {
-        // The Android Gradle plugin is published only here. Filtered like every other third-party
-        // repository in this file - an unfiltered one takes part in resolving *every* plugin, and
-        // the day its host is unreachable Gradle disables it and fails plugins that live elsewhere.
-        google {
-            content {
-                includeGroupAndSubgroups("com.android")
-                includeGroupAndSubgroups("com.google")
-                includeGroupAndSubgroups("androidx")
-            }
-        }
-        mavenCentral()
-        gradlePluginPortal()
+        // First, and filtered: an error from any repository in front of it (Central answers GitHub
+        // runners 429) fails the plugin lookup as "was not found", with no status code, though the
+        // plugin is right here. See sborka's docs/migration.md.
         // The viddik Gradle plugin is not on the plugin portal, and neither are the build
         // conventions. This has to be spelled out by hand: `pluginManagement` is evaluated before
         // any settings plugin is applied — including the sborka one, which is fetched through it.
@@ -25,6 +16,18 @@ pluginManagement {
                 includeGroupAndSubgroups("io.github.youndie")
             }
         }
+        // The Android Gradle plugin is published only here. Filtered like every other third-party
+        // repository in this file - an unfiltered one takes part in resolving *every* plugin, and
+        // the day its host is unreachable Gradle disables it and fails plugins that live elsewhere.
+        google {
+            content {
+                includeGroupAndSubgroups("com.android")
+                includeGroupAndSubgroups("com.google")
+                includeGroupAndSubgroups("androidx")
+            }
+        }
+        mavenCentral()
+        gradlePluginPortal()
     }
 }
 
