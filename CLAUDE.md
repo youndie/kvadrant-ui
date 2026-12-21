@@ -28,6 +28,11 @@ export JAVA_HOME=$(/usr/libexec/java_home -v 25)
 make site                               # the site + Dokka reference into build/site (a minute; wasm)
 ```
 
+- **Mutation testing** (kaputt, through sborka's `io.github.youndie.sborka.mutation`) is wired on `kvadrant-core` and
+  inert until `mutationTest` is named: `./gradlew --no-configuration-cache :kvadrant-core:mutationTest
+  -Pmutation.targets=desktop` mutates the lines changed since `origin/main`; `-Pmutation.since=<rev>` moves the base and
+  `-Pmutation.target=<glob>,<glob>` narrows it to files. `@Composable` bodies are not mutated. B-50 holds what it found.
+
 - **Toolchain**: Gradle 9.8.0, Java 25 toolchain, Kotlin 2.4.20, ktlint plugin 14.2.0 running ktlint
   CLI 1.8.0. Versions live in `gradle/libs.versions.toml` and nowhere else.
 - **Compose Multiplatform stays on the current release.** skiko is never declared here — it comes
