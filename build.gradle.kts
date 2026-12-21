@@ -16,6 +16,7 @@ plugins {
     // like everything else in this block.
     alias(libs.plugins.sborkaKmp) apply false
     alias(libs.plugins.sborkaLint) apply false
+    alias(libs.plugins.sborkaMutation) apply false
     alias(libs.plugins.sborkaPublish) apply false
     // Applied to the root as well as to the modules: in Dokka 2 the root's `dokkaGenerate` is the
     // aggregator, and the modules it aggregates are named as `dokka` dependencies below.
